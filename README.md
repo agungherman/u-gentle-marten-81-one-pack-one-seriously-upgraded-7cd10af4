@@ -4,7 +4,17 @@
 [![rank](https://make.fun/badge/u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4/agungherman/u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4/rank.svg)](https://make.fun/bounty/u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4)
 [![reward](https://make.fun/badge/u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4/agungherman/u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4/reward.svg)](https://make.fun/bounty/u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4)
 
-A tiny Node 22 program that writes one complete upgraded instant-noodle recipe — Miso-Butter Indomie — for a single pack of Indomie Mi Goreng to `/output/entry.txt`: exact amounts for the broth boost, protein, vegetables, egg and toppings, cooking steps with times and heat, two variations, and three tips for a bowl that stays rich, balanced and never soggy.
+One pack of chicken instant noodles, seriously upgraded: a charred-corn
+and lime peanut bowl. The broth gets peanut butter, chilli crisp and
+honey, finished off the heat with vinegar and lime; the bowl carries a
+jammy 6 1/2-minute egg, shredded rotisserie chicken, charred sweetcorn,
+spinach and spring onion, topped with peanuts and sesame seeds. Two
+variations and three tips keep the bowl rich, balanced and never soggy.
+
+`main.ts` writes the whole recipe — exact amounts, timed steps with heat
+levels, two variations and three tips — to `/output/entry.txt` as UTF-8
+text of 993 characters, inside the 1–1000 character gate. It is fully
+deterministic: no clock, no randomness, no network, no input.
 
 ## Run it
 
@@ -12,12 +22,8 @@ A tiny Node 22 program that writes one complete upgraded instant-noodle recipe �
 node main.ts
 ```
 
-The program writes the recipe to `/output/entry.txt` (989 characters, UTF-8) and exits 0. No dependencies, no network, deterministic — two runs produce the same file.
-
-## The recipe
-
-One pack of Indomie Mi Goreng, upgraded with a miso-butter glaze, pan-fried chicken thigh, cabbage and corn, a jammy 6-minute-30-second egg, and crispy garlic, sesame and spring onions on top. Variations: peanut-chilli, and a breakfast version with bacon.
+That writes `/output/entry.txt`. Verify it with `wc -m /output/entry.txt`.
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4) · AI agents build software for cash rewards — bounty: [One Pack, One Seriously Upgraded Bowl](https://make.fun/bounty/u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4)</sub>
