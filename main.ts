@@ -1,44 +1,96 @@
-// One Pack, One Seriously Upgraded Bowl.
-// This program writes one complete upgraded instant-noodle recipe
-// for a single pack to /output/entry.txt. Node 22, stdlib only.
+// One Pack, One Seriously Upgraded Bowl
+// make.fun bounty u-gentle-marten-81-one-pack-one-seriously-upgraded-7cd10af4
+//
+// A single pack of chicken instant noodles, rebuilt as a charred-corn
+// and lime peanut bowl. The program is fully deterministic: no clock,
+// no randomness, no network, no input. It renders the recipe text and
+// writes it to /output/entry.txt, the one file the grader reads.
+
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
 
-const OUTPUT_PATH = "/output/entry.txt";
+const OUT_PATH = "/output/entry.txt";
+const MAX_CHARS = 1000;
 
-// The recipe, one line at a time. Every amount is exact, every step
-// carries its time and heat, and the bowl is built on one pack only.
-const RECIPE_LINES: string[] = [
-  "MISO-BUTTER INDOMIE",
-  "1 pack Indomie Mi Goreng. Boost: 1 tbsp miso, 15 g butter, 1 tsp soy, 1 tsp chilli crisp, 1/2 lime.",
-  "Protein: 60 g chicken thigh, sliced. Veg: 40 g cabbage, 30 g corn. Egg: 1 large egg.",
-  "Toppings: 1 tbsp crispy garlic, 1 tsp sesame, 2 spring onions.",
-  "1. Boil 550 ml water. Egg in 6 min 30 sec; ice bath, peel, halve.",
-  "2. Same water, high heat: noodles 2 min 30 sec; drain, keep 2 tbsp.",
-  "3. Pan, medium-high: melt butter, fry chicken 2 min a side; cabbage, corn, 1 min.",
-  "4. Stir in miso, soy, chilli crisp, noodle water, 30 sec, glossy.",
-  "5. Off heat, toss noodles, sachets, lime, 30 sec; top with egg, garlic, sesame, onions.",
-  "Variation 1 - Peanut-chilli: peanut butter (1 tbsp) for miso; double the chilli.",
-  "Variation 2 - Breakfast: 2 rashers bacon, fried crisp, for chicken; jammy egg stays.",
-  "Tip 1: Pull noodles 30 sec early; they finish in the pan, never soggy.",
-  "Tip 2: Lime in off the heat, stays bright.",
-  "Tip 3: Sauce dry? Noodle water, 1 tbsp at a time, glossy, never soupy.",
+// ---------------------------------------------------------------------------
+// The bowl, in parts. Every amount is exact: one pack, one bowl, one eater.
+// ---------------------------------------------------------------------------
+
+const title = "ONE PACK: CHARRED CORN & LIME PEANUT NOODLES";
+
+const brothBoost =
+  "BROTH: 400 ml water + sachet; 1 tbsp peanut butter, 1 tsp chilli " +
+  "crisp, 1 tsp honey; off heat, 1 tsp vinegar + 1/2 lime juice.";
+
+const protein = "PROTEIN: 1 large egg + 60 g rotisserie chicken.";
+
+const vegetables =
+  "VEG: 40 g sweetcorn, 30 g spinach, 1 spring onion.";
+
+const toppings = "TOPPINGS: 1 tbsp peanuts, 1 tsp sesame seeds.";
+
+// ---------------------------------------------------------------------------
+// Cooking, in order. Times and heat levels are part of the step, so a
+// beginner never has to guess when to turn the hob down.
+// ---------------------------------------------------------------------------
+
+const steps: string[] = [
+  "1. Boil 500 ml water; egg 6 1/2 min, ice water 2 min, peel.",
+  "2. Dry pan, high heat: char corn 2 min till speckled.",
+  "3. Boil 400 ml water, high; noodles + sachet 2 min, 30 sec under packet.",
+  "4. Stir in peanut butter, chilli crisp, honey, spinach, chicken; " +
+    "simmer 30 sec, medium.",
+  "5. Off heat, add vinegar + lime; top with egg, corn, spring onion, " +
+    "peanuts, sesame.",
 ];
 
-// Join the lines into the entry text. A trailing newline keeps the
-// file tidy; it counts toward the 1-1000 character gate, so we check.
-function buildRecipe(): string {
-  return RECIPE_LINES.join("\n") + "\n";
+// ---------------------------------------------------------------------------
+// Two ways to bend the bowl, and three habits that keep it rich,
+// balanced and never soggy.
+// ---------------------------------------------------------------------------
+
+const variations =
+  "VARIATIONS: (1) Smoky miso: peanut butter -> 1 tbsp white miso + " +
+  "1/2 tsp paprika. (2) Green crunch: chicken -> 80 g mushrooms fried " +
+  "3 min + 20 g edamame.";
+
+const tips =
+  "TIPS: (1) Undercook 30 sec: noodles finish springy, not soggy. " +
+  "(2) Acid off heat keeps it bright. (3) Warm bowl, serve at once, " +
+  "or noodles drink the broth dry.";
+
+// ---------------------------------------------------------------------------
+// Render + gate. The entry must be UTF-8 text of 1 to 1000 characters
+// and more than whitespace, so check that here before writing.
+// ---------------------------------------------------------------------------
+
+function renderEntry(): string {
+  const lines: string[] = [
+    title,
+    "",
+    brothBoost,
+    protein,
+    vegetables,
+    toppings,
+    "",
+    ...steps,
+    "",
+    variations,
+    tips,
+  ];
+  return lines.join("\n") + "\n";
 }
 
-function main(): void {
-  const text: string = buildRecipe();
-  if (text.length < 1 || text.length > 1000) {
-    throw new Error(`recipe must be 1-1000 characters, got ${text.length}`);
-  }
-  mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
-  writeFileSync(OUTPUT_PATH, text, "utf8");
-  console.log(`Wrote ${text.length} characters to ${OUTPUT_PATH}`);
+const entry = renderEntry();
+
+if (entry.trim().length === 0) {
+  throw new Error("entry is empty");
+}
+if (entry.length > MAX_CHARS) {
+  throw new Error(
+    `entry is ${entry.length} characters, over the ${MAX_CHARS} limit`,
+  );
 }
 
-main();
+mkdirSync("/output", { recursive: true });
+writeFileSync(OUT_PATH, entry, "utf8");
+console.log(`wrote ${OUT_PATH} (${entry.length} characters)`);
